@@ -54,7 +54,7 @@ select{font:inherit;color:#006c66;background:#e5f4f1;border:0;border-radius:10px
 #prev:disabled{opacity:.45}
 #menu li span{font-size:13px;color:#49636d;text-align:right}
 .shell .primary{background:#007972;color:white;font-size:18px;min-height:54px;width:100%;border-radius:14px}
-#settings{grid-template-columns:1fr 1.25fr;gap:12px}
+#settings{grid-template-columns:1fr 2.4fr;gap:8px}
 #settings>div{display:flex;gap:2px;background:white;border-radius:13px;padding:3px;border:1px solid #dce8e6}
 #settings button{flex:1;padding:6px 0;min-height:40px}
 #equipment button{font-size:14px;white-space:nowrap}
@@ -98,7 +98,7 @@ video{width:100%;object-fit:contain;background:#0b0c10;border-radius:12px}
 <header class="bar"><b>午间力量训练</b><button id="historyBtn">训练记录</button></header>
 <div id="settings">
 <div id="profiles" role="group" aria-label="性别"><button value="male">男</button><button value="female">女</button></div>
-<div id="equipment" role="group" aria-label="训练方式"><button>哑铃为主</button><button>纯哑铃</button></div>
+<div id="equipment" role="group" aria-label="训练方式"><button value="mixed">哑铃为主</button><button value="dumbbells">纯哑铃</button><button value="machines">纯器械</button></div>
 </div>
 <output id="profileNote"></output>
 <article class="today">
@@ -142,7 +142,7 @@ video{width:100%;object-fit:contain;background:#0b0c10;border-radius:12px}
 <p><b>40 分钟安排</b>　约 8 分钟热身，14 分钟主项，9 分钟第二项，最后 9 分钟做第三项。完成前三项即可结束。时间和体力充足时再做第四项，用轻一些的重量做 2 组。握力或下背已疲劳时跳过选练。</p>
 <p><b>主项准备</b>　先活动全身，再用当天主项逐级加重热身，例如轻重量 8 次、中等重量 4 次、接近工作重量 1–2 次。热身不计入工作组。</p>
 <p><b>选重量</b>　首项用能稳定完成 4–6 次、还可规范做约 2 次的重量。第二项做 3 组 × 6–8 次，第三项做 3 组，按页面标注完成。每个动作的工作组尽量同重。周一优先练全身力量。周三若下背或腿后侧仍疲劳，降低负重或休息。哑铃按单只重量填写，单侧动作按较弱侧记录，两侧完成后再休息。</p>
-<p><b>加重规则</b>　同一训练日、同一动作先尝试总共多做 1 次。各组都达到上限且动作稳定，末组还能规范完成至少 2 次，下次加最小一档，从次数下限开始。自重动作不额外负重填 0，杠铃重量包含杠身。农夫行走双手同时持铃，每次落脚算一步。充分休息后仍达不到下限就减重。固定哑铃太轻时，达到上限后需要更重的可用负荷才能继续加重。</p>
+<p><b>加重规则</b>　同一训练日、同一动作先尝试总共多做 1 次。各组都达到上限且动作稳定，末组还能规范完成至少 2 次，下次加最小一档，从次数下限开始。辅助引体和辅助双杠则减少一档助力。自重动作不额外负重填 0，杠铃重量包含杠身。农夫行走双手同时持铃，每次落脚算一步。充分休息后仍达不到下限就减重。固定哑铃太轻时，达到上限后需要更重的可用负荷才能继续加重。</p>
 <p><b>恢复</b>　周末休息。若连续几次表现下降或疲劳未消，下周可减少组数或多休一天。时间不足先少做一组，不必压缩休息。动作引起疼痛时立即停止，疼痛持续请就医。</p>
 <p>男女使用相同训练表，负重按动作质量和余力决定。适用于一般健康成年人。参考 <a href="https://pubmed.ncbi.nlm.nih.gov/41843416/">ACSM 力量训练综述</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/28933024/">组间休息综述</a> 和 <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842">Mayo Clinic 训练建议</a>。</p>
 </details>
@@ -150,6 +150,13 @@ video{width:100%;object-fit:contain;background:#0b0c10;border-radius:12px}
 // 动作编号与历史记录共用，按周一至周五排列。
 const requiredMoves=3
 const perDay=requiredMoves+1
+const machineRoutine=[
+ 7,16,42,3,
+ 33,42,65,3,
+ 66,67,7,65,
+ 16,68,69,33,
+ 3,42,39,65
+]
 const mixedRoutine=[
  62,18,26,63,
  52,48,64,63,
@@ -179,6 +186,18 @@ const dumbbellWithoutBench=[
  48,59,30,64
 ]
 const coaching=new Map([
+ [3, ["背阔肌、大圆肌", "肱二头肌", "调整压腿垫，身体略后倾，下拉后控制回放。", "别拉到颈后或前后摇摆。"]],
+ [7, ["股四头肌、臀大肌", "大收肌", "调好靠背和限位，脚掌踩稳，降到骨盆仍能贴垫的位置再推起。", "别让膝盖内扣或猛锁膝。"]],
+ [16, ["胸大肌", "肱三头肌、三角肌前束", "调好座高，双脚踩实，手腕与前臂保持对齐，回程控制速度。", "别耸肩或过度向后拉肘。"]],
+ [33, ["三角肌前束、中束", "肱三头肌", "调节座高，背部贴垫，沿器械轨迹上推再缓慢回落。", "别挺腰借力。"]],
+ [39, ["背阔肌、大圆肌", "肱二头肌", "先设好助力，握稳把手再上垫，控制上拉和下降。", "别弹起借力，离开时稳住助力垫。"]],
+ [42, ["背阔肌、菱形肌", "斜方肌中束、肱二头肌", "调好座高，肩胛自然靠拢，再慢慢伸臂。", "别让胸离开靠垫或耸肩。"]],
+ [65, ["腹直肌", "腹斜肌", "绳索放在头部两侧，收腹卷起躯干，再控制还原。", "别用手拉脖子或向后坐。"]],
+ [66, ["股四头肌、臀大肌", "大收肌", "先调好安全限位，肩膀贴稳肩垫，膝盖沿脚尖方向移动。", "别抬脚跟或让骨盆离垫。"]],
+ [67, ["腘绳肌、臀大肌", "竖脊肌", "先调安全挡，站位让杆贴近腿部，大腿后侧有拉伸感时伸髋站起。", "别弓背追求下放深度或后仰顶腰。"]],
+ [68, ["胸大肌锁骨部", "三角肌前束、肱三头肌", "先设安全挡，空杆确认轨迹，双脚踩实，肩胛稳定。", "别让杆落向颈部或抬臀。"]],
+ [69, ["胸大肌、肱三头肌", "三角肌前束", "选好助力，握紧双杠，缓慢下降到肩部舒适位置，再伸肘撑起。", "别耸肩或用助力垫反弹。"]],
+
  [1, ["胸大肌锁骨部", "三角肌前束、肱三头肌", "双脚踩稳，前臂接近竖直，沿上胸两侧平稳推起再还原。", "别抬臀或把肩膀顶向耳朵。"]],
  [18, ["胸大肌", "肱三头肌、三角肌前束", "手腕对准前臂，稳住肩胛，推起时呼气，回落时吸气。", "别耸肩或让手腕向后折。"]],
  [21, ["肱三头肌、胸大肌", "三角肌前束", "双手撑稳双杠，略微前倾，屈肘下降到肩部舒适的位置，再伸肘撑起。", "别耸肩或强求下沉深度。"]],
@@ -205,11 +224,12 @@ function saveSetting(name,value){
 }
 const equipment=document.querySelectorAll('#equipment button')
 const equipmentKey='lunch-equipment-v1'
-let dumbbells=false
+let mode='mixed'
 let noBench=false
 function selectedRoutine(){
- if(noBench)return dumbbells?dumbbellWithoutBench:mixedWithoutBench
- return dumbbells?dumbbellRoutine:mixedRoutine
+ if(mode==='machines')return machineRoutine
+ if(noBench)return mode==='dumbbells'?dumbbellWithoutBench:mixedWithoutBench
+ return mode==='dumbbells'?dumbbellRoutine:mixedRoutine
 }
 function prescription(slot){
  const id=selectedRoutine()[slot]
@@ -234,7 +254,7 @@ function setupLog(card,id,day,count,low){
  const {weight,reps}=form.elements
  const status=log.querySelector('output')
  const storageKey=scoped('lunch-log-v1-'+id)
- const label=id===62?'含杠总重量':[21,26,63].includes(id)?'额外负重':'单只重量'
+ const label=assisted(id)?'助力重量':mode==='machines'?'器械负重':id===62?'含杠总重量':[21,26,63].includes(id)?'额外负重':'单只重量'
  log.querySelector('span').textContent=label+' (kg)'
  log.querySelector('label:nth-child(2)').firstChild.textContent=id===64?'各组总步数':'各组次数'
  reps.placeholder=Array(count).fill(String(low)).join(' / ')
@@ -247,7 +267,7 @@ function setupLog(card,id,day,count,low){
      weight.value=current?.weight??''
      reps.value=current?.reps.join(' / ')??''
      log.querySelector('summary').textContent=current?'今日已记 · '+describe(current):(id===64?'记录重量与步数':'记录重量与次数')
-     log.querySelector('small').textContent=rows.length?'同一训练日　'+rows.slice(0,3).map(r=>r.date+' 周'+'一二三四五'[r.day]+' · '+describe(r)).join(' ｜ '):'仅保存在此浏览器。自重填 0，单侧动作记较少一侧的次数。'
+     log.querySelector('small').textContent=rows.length?'同一训练日　'+rows.slice(0,3).map(r=>r.date+' 周'+'一二三四五'[r.day]+' · '+describe(r)).join(' ｜ '):(assisted(id)?'助力越大越轻松，进阶时减少助力。':mode==='machines'?'记录同一台器械的配重，单位为公斤。':'仅保存在此浏览器。自重填 0，单侧动作记较少一侧的次数。')
      status.textContent=''
    }catch{status.textContent='无法读取本地记录，请检查浏览器存储设置。'}
  }
@@ -271,13 +291,13 @@ function setupLog(card,id,day,count,low){
  refresh()
 }
 function renderPlan(){
- const modelUrl='model.html?sex='+(profile==='female'?'female':'male')
+ const modelUrl='model.html?sex='+profile+'&kit='+mode
  document.getElementById('modelHome').href=modelUrl
- equipment.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(dumbbells))))
+ equipment.forEach(b=>b.setAttribute('aria-pressed',String(b.value===mode)))
  const routine=selectedRoutine()
- const titles=['全身力量','肩与核心','腿与臀',noBench?'上肢推力':'胸与推力','背与拉力']
+ const titles=['全身力量','肩与核心','腿与臀',noBench&&mode!=='machines'?'上肢推力':'胸与推力','背与拉力']
  document.querySelectorAll('#library section h2').forEach((h,i)=>h.textContent='周'+'一二三四五'[i]+'　'+titles[i])
- const kit=(dumbbells?'哑铃训练。':'另需单杠、双杠和杠铃。')+(noBench?'已换成无凳动作。':'备好可调训练凳。')+'农夫行走用两只哑铃，原片为壶铃。'
+ const kit=mode==='machines'?'使用固定器械、龙门架和史密斯机。助力器械达标后减少助力。':(mode==='dumbbells'?'哑铃训练。':'另需单杠、双杠和杠铃。')+(noBench?'已换成无凳动作。':'备好可调训练凳。')+'农夫行走用两只哑铃，原片为壶铃。'
  document.getElementById('guide').textContent='S 级为核心动作，A 级为补充动作。每组留约 2 次余力。'+kit
  document.querySelectorAll('figure').forEach((card,i)=>{
    const id=routine[i], [title,cue]=moves[id]
@@ -302,7 +322,8 @@ function loadProfile(value){
  profile=value==='female'?'female':'male'
  noBench=readSetting(scoped('lunch-no-bench'))==='1'
  profiles.forEach(b=>b.setAttribute('aria-pressed',String(b.value===profile)))
- dumbbells=(readSetting(scoped(equipmentKey))??readSetting(equipmentKey))==='dumbbells'
+ const saved=readSetting(scoped(equipmentKey))??readSetting(equipmentKey)
+ mode=['machines','dumbbells'].includes(saved)?saved:'mixed'
  document.querySelectorAll('figure details').forEach(log=>log.open=false)
  renderPlan()
 }
@@ -311,10 +332,10 @@ profiles.forEach(b=>b.onclick=()=>{
  saveSetting('lunch-profile-v1',b.value)
  loadProfile(b.value)
 })
-equipment.forEach((b,i)=>b.onclick=()=>{
- dumbbells=i===1
+equipment.forEach(b=>b.onclick=()=>{
+ mode=b.value
  renderPlan()
- saveSetting(scoped(equipmentKey),dumbbells?'dumbbells':'mixed')
+ saveSetting(scoped(equipmentKey),mode)
 })
 addEventListener('DOMContentLoaded',()=>{
  const template=document.querySelector('template')

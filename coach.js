@@ -30,9 +30,9 @@ function showRecord(){
    const full=r=>r.weight===last.weight&&r.reps.length===count&&r.reps.every(n=>n>=high)
    let next=[57,64].includes(id)?'同重补步数':'同重补次数'
    if(last.reps.some(n=>n<low))next='检查重量和休息'
-   else if(full(last))next=last.weight===0?'保持动作质量':'若末组余力 ≥ 2 次，可加一档'
+   else if(full(last))next=last.weight===0?'保持动作质量':assisted(id)?'余力足可减一档助力':'若末组余力 ≥ 2 次，可加一档'
    else if(last.reps.length!==count)next='按本次组数练习'
-   label=(current?'今日':'上次')+' '+last.weight+' kg × '+last.reps.join('/')+' · '+(current?'编辑':next)
+   label=(current?'今日':'上次')+(assisted(id)?'助力 ':' ')+last.weight+' kg × '+last.reps.join('/')+' · '+(current?'编辑':next)
   }
  }catch{}
  text('logMove',label)
@@ -60,7 +60,7 @@ function renderHome(){
  const list=menu()
  const date=new Date()
  text('dateLabel',date.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'}))
- el('bench').hidden=!list.length||(!dumbbells&&day===1)
+ el('bench').hidden=!list.length||mode==='machines'||(mode==='mixed'&&day===1)
  text('bench',noBench?'有训练凳，恢复用凳动作':'没有训练凳，换成无凳动作')
  text('theme',titles[day]?.textContent.slice(3)||'今天好好休息')
  text('volume',list.length?'约 40 分钟 · 必练 10 组 · 选练 2 组':'下一次训练 · 周一 '+titles[0].textContent.slice(3))
@@ -79,7 +79,7 @@ function renderHome(){
  let warm='先逐级加重热身。主项 4 组都做满 6 次且仍有 2 次余力，下次加一档。'
  if(!list.length)warm='也可以从右上角选择其他训练日。'
  else if([21,26].includes(list[0].id))warm='先热身。自重动作可用助力，避免摆动借力。'
- else if(dumbbells&&noBench&&[1,3].includes(day))warm='今天用较轻重量练动作，保留 3 次余力，疲劳时跳过选练。'
+ else if(mode==='dumbbells'&&noBench&&[1,3].includes(day))warm='今天用较轻重量练动作，保留 3 次余力，疲劳时跳过选练。'
  text('warm',warm)
 }
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{show('home');renderHome()})
@@ -167,7 +167,7 @@ function report(saved=true){
    }
    moves.forEach(([title],id)=>{
     const logs=JSON.parse(localStorage.getItem('lunch-log-v1-'+id+suffix)||'[]')
-    for(const r of logs)history.push([r.date,prefix+title,r.weight+' kg · '+r.reps.join(' / ')+([57,64].includes(id)?' 步':' 次')])
+    for(const r of logs)history.push([r.date,prefix+title,(assisted(id)?'助力 ':'')+r.weight+' kg · '+r.reps.join(' / ')+([57,64].includes(id)?' 步':' 次')])
    })
   }
   if(!rows.length&&!history.length){show('library');return}

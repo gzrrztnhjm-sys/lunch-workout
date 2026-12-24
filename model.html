@@ -37,6 +37,18 @@ const get=id=>document.getElementById(id)
 const area=get('area'),video=document.querySelector('video')
 const params=new URLSearchParams(location.search)
 const targets={
+ "3": "背阔肌、大圆肌",
+ "7": "股四头肌、臀大肌",
+ "16": "胸大肌",
+ "33": "三角肌前束、中束",
+ "39": "背阔肌、大圆肌",
+ "42": "背阔肌、菱形肌",
+ "65": "腹直肌",
+ "66": "股四头肌、臀大肌",
+ "67": "腘绳肌、臀大肌",
+ "68": "胸大肌锁骨部",
+ "69": "胸大肌、肱三头肌",
+
  "1": "上胸 · 胸大肌锁骨部",
  "18": "胸部 · 胸大肌",
  "21": "上臂后侧 · 肱三头肌",
@@ -50,16 +62,17 @@ const targets={
  "63": "腹部与髋前侧 · 腹直肌、髋屈肌",
  "64": "握力与躯干稳定 · 前臂、斜方肌、核心肌群"
 }
+const machines=params.get('kit')==='machines'
 for(const tier of ['S','A']){
  const group=document.createElement('optgroup')
  group.label=tier==='S'?'S 级 · 核心动作':'A 级 · 补充动作'
  for(const [id,level] of Object.entries(tiers)){
-  if(level===tier)group.append(new Option(moves[id][0],id))
+  if(level===tier&&Object.hasOwn(machineTiers,id)===machines)group.append(new Option(moves[id][0],id))
  }
  area.append(group)
 }
-area.value=params.get('move')||'62'
-if(!area.value)area.value='62'
+area.value=params.get('move')||''
+if(!area.value)area.value=machines?'7':'62'
 let female=params.get('sex')==='female',playing=true
 function choose(){
  const id=Number(area.value)
