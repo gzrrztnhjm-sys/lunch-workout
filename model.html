@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>动作演示 · 午间力量训练</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f5;color:#19384a;font:16px/1.5 system-ui;margin:0}
+main{max-width:760px;margin:auto;padding:16px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:21px;margin:0}a{font-size:14px;text-decoration:none;color:#096964}
+section{border:1px solid #d8e4e6;background:#fff;border-radius:22px;margin:14px 0;padding:14px;box-shadow:0 6px 24px #1d455508}
+button,select{font:inherit;border:none;border-radius:11px;background:#edf3f4;color:#244655;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#007571;color:white}select{max-width:57%;font-size:14px;padding:9px}
+video{height:clamp(340px,60dvh,660px)}
+footer{justify-content:center}footer button{padding:8px 12px;font-size:14px}
+h2{margin:0;font-size:19px}h2:before{content:"";display:inline-block;border-radius:50%;width:11px;height:11px;background:#eb493f;margin-right:8px}
+p{margin:5px 0;color:#506777;font-size:14px}small{display:block;text-align:center;color:#53707e;margin:0 0 10px}
+[hidden]{display:none!important}
+video{width:100%;object-fit:contain;background:#0b0c10;border-radius:12px}
+</style>
+<main>
+<header><h1>动作演示</h1><a href="index.html" id="return">返回训练计划</a></header>
+<section>
+<div class="row">
+<div role="group" aria-label="性别"><button id="male">男</button> <button id="female">女</button></div>
+<select id="area" aria-label="选择动作"></select>
+</div>
+<video muted loop playsinline></video>
+<small>OwnGym · 红色示意目标肌群</small>
+<footer><button id="pause">暂停</button></footer>
+</section>
+<h2 aria-live="polite"></h2>
+<p id="description"></p>
+<p style="font-size:12px">动画来自 <a style="background:none;color:#006763" href="https://assets.owngym.app/">OwnGym exercise library</a>（CC BY 4.0，AI 生成、人工检查，转为 MP4）。红色仅示意目标肌群，不代表实测发力。<a style="background:none;color:#006763" href="ATTRIBUTION.md">来源与许可</a></p></main>
+<script src="trainer.js"></script><script>
+const get=id=>document.getElementById(id)
+const area=get('area'),video=document.querySelector('video')
+const params=new URLSearchParams(location.search)
+const targets={
+ "1": "上胸 · 胸大肌锁骨部",
+ "18": "胸部 · 胸大肌",
+ "21": "上臂后侧 · 肱三头肌",
+ "26": "背部两侧 · 背阔肌、大圆肌",
+ "30": "臀与大腿后侧 · 臀大肌、腘绳肌",
+ "48": "中背与背侧 · 菱形肌区域、背阔肌",
+ "52": "肩前与肩侧 · 三角肌前束、中束",
+ "59": "大腿前侧与臀 · 股四头肌、臀大肌",
+ "60": "臀与大腿 · 臀大肌、股四头肌",
+ "62": "臀与腿 · 臀大肌、股四头肌、腘绳肌",
+ "63": "腹部与髋前侧 · 腹直肌、髋屈肌",
+ "64": "握力与躯干稳定 · 前臂、斜方肌、核心肌群"
+}
+for(const tier of ['S','A']){
+ const group=document.createElement('optgroup')
+ group.label=tier==='S'?'S 级 · 核心动作':'A 级 · 补充动作'
+ for(const [id,level] of Object.entries(tiers)){
+  if(level===tier)group.append(new Option(moves[id][0],id))
+ }
+ area.append(group)
+}
+area.value=params.get('move')||'62'
+if(!area.value)area.value='62'
+let female=params.get('sex')==='female',playing=true
+function choose(){
+ const id=Number(area.value)
+ setClip(video,id,female?'female':'male')
+ playClip(video,playing)
+ document.querySelector('h2').textContent=targets[id]
+ get('description').textContent=moves[id][1]+'。'
+}
+function switchModel(value){
+ female=value
+ get('male').setAttribute('aria-pressed',String(!female))
+ get('female').setAttribute('aria-pressed',String(female))
+ choose()
+}
+get('pause').onclick=()=>{
+ playing=!playing
+ get('pause').textContent=playing?'暂停':'播放'
+ playClip(video,playing)
+}
+get('male').onclick=()=>switchModel(false)
+get('female').onclick=()=>switchModel(true)
+area.onchange=choose
+if(params.has('move'))get('return').onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}
+switchModel(female)
+</script></html>

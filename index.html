@@ -1,0 +1,357 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>午间力量训练 · 跟练</title><style>
+body{margin:0 auto;max-width:1150px;padding:18px;color:#172e46;font:16px/1.6 system-ui;background:#fff}h1{font-size:26px;margin:8px 0}nav{position:sticky;top:0;background:white;display:flex;gap:6px;padding:10px 0}a{color:white;background:#007c79;text-decoration:none;padding:8px 0;text-align:center;flex:1;border-radius:10px}section{scroll-margin-top:68px;margin-bottom:36px}h2{font-size:20px}div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:680px){div{grid-template-columns:1fr}}img{width:100%;border-radius:16px}p{color:#456275;margin:5px 0 14px}body{padding-bottom:calc(18px + env(safe-area-inset-bottom))}nav{padding-top:calc(10px + env(safe-area-inset-top))}section{scroll-margin-top:calc(68px + env(safe-area-inset-top))}button{appearance:none;border:0;border-radius:10px;font:inherit;font-weight:600;background:#edf4f3;color:#24515b;cursor:pointer;min-height:54px;padding:6px 0}
+button small{display:block;font-size:12px;font-weight:400}
+button[aria-pressed=true]{color:white;background:#007c79}
+#guide{background:#f4f8f7;padding:12px 14px;border-radius:12px;margin:10px 0;font-size:15px}
+#guide strong{display:block;color:#172e46}
+nav{z-index:1}nav a{background:#172e46}
+figure{margin:0;overflow:hidden;border-radius:16px;background:#f4f8f7}
+figure img{display:block;height:auto}
+figcaption{background:#e2f1ee;color:#005b57;padding:10px;text-align:center;font-size:15px;font-weight:600}
+h2{margin-bottom:10px}
+details{margin:10px 0;border:1px solid #d2e3e0;border-radius:12px;padding:10px 14px}
+summary{color:#005b57;cursor:pointer;font-weight:600}
+details p{font-size:15px;margin:8px 0}
+details a{background:none;color:#005b57;text-decoration:underline}
+figure details{border:none;margin:0}
+form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:14px}
+label{flex:1 1 98px;min-width:0}
+input{display:block;box-sizing:border-box;width:100%;padding:8px;border:1px solid #adc8c5;border-radius:8px;font:16px system-ui;color:inherit}
+form button{width:100%;min-height:40px;background:#007c79;color:white}
+output,figure small{display:block;color:#456275;font-size:14px}
+figure{align-self:start}
+.info{padding:12px 14px 0;font-size:15px}
+.info p{font-size:14px;margin:4px 0}
+.info b{color:#006d69;margin-right:8px}
+.info .mistake{color:#874626}
+.info h3{font-size:16px;margin:7px 0 0}
+.modelLink{display:inline-block;font-size:14px;padding:6px 12px;background:#e2f1ee;color:#006360;font-weight:600}
+h1 .modelLink{float:right;margin-top:4px}
+[hidden]{display:none!important}
+body{padding:0;background:#f1f6f5}
+.shell{box-sizing:border-box;margin:auto;width:min(100%,560px);padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.shell button,dialog button,.quick a{min-height:44px;padding:8px 12px;font-size:15px}
+.bar,footer,.quick,.item,#menu li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar>button,.quick button,.quick a{background:transparent;color:#006c66;font-weight:600}
+.bar>button:last-child{padding-right:0}
+.bar>button:first-child{padding-left:0}
+.bar>b{font-size:19px}
+.shell article,.shell details,dialog{background:white;border:1px solid #dce8e6;border-radius:20px;padding:18px;margin:10px 0}
+.today>.bar{color:#486673;font-size:14px}
+select{font:inherit;color:#006c66;background:#e5f4f1;border:0;border-radius:10px;padding:9px 12px}
+.shell h1{font-size:clamp(22px,6vw,29px);line-height:1.3}
+.shell small,#volume{display:block;color:#526b78;font-size:14px}
+#menu{padding:0;list-style:none;margin:14px 0 18px;counter-reset:steps}
+#menu li,.item{padding:12px 0;border-top:1px solid #e4ecec;font-size:15px;line-height:1.5}
+#menu li:before{counter-increment:steps;content:counter(steps);color:#08766f;background:#edf6f5;padding:4px 10px;border-radius:9px;font-weight:600}
+#menu li button{flex:1;display:flex;align-items:center;justify-content:space-between;background:none;color:inherit;text-align:left;padding:0;min-height:34px;gap:6px}
+#menu li.optional{border-top:1px dashed #99b9b5}
+#menu li.optional:before{content:'选练';font-size:12px;padding:4px 6px}
+#menu li b small{display:inline;color:#08766f;margin-right:5px;font-size:12px;font-weight:700}
+#menu li button:hover{color:#007972}
+#menu li span{font-weight:400}
+.item b{flex:1}
+#prev:disabled{opacity:.45}
+#menu li span{font-size:13px;color:#49636d;text-align:right}
+.shell .primary{background:#007972;color:white;font-size:18px;min-height:54px;width:100%;border-radius:14px}
+#settings{grid-template-columns:1fr 1.25fr;gap:12px}
+#settings>div{display:flex;gap:2px;background:white;border-radius:13px;padding:3px;border:1px solid #dce8e6}
+#settings button{flex:1;padding:6px 0;min-height:40px}
+#equipment button{font-size:14px;white-space:nowrap}
+#settings button[aria-pressed=false]{background:white}
+#profileNote:empty{display:none}
+#profileNote,#warm,#saveNote,#reminder{margin:9px 0 0;font-size:13px;text-align:center}
+.quick{position:static;background:none;padding:0}
+.quick a,.quick button{box-sizing:border-box;flex:1;font-size:14px;padding:6px}
+#library{background:white;padding:14px}
+#library>nav{padding-top:8px}
+#session{height:100dvh;min-height:510px;display:flex;flex-direction:column;padding-top:6px}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;text-align:center;margin-bottom:0;padding:10px;background:radial-gradient(ellipse closest-side,#e6f2f2,white)}
+#stage video{flex:1;min-height:0;height:0}
+figure video{display:block;aspect-ratio:1}
+#instructions{margin:auto;text-align:left;overflow:auto;padding:0 12px;line-height:1.7}
+#instructions b{color:#006763}
+#stage h1{margin:2px 0}
+#targets{color:#a93d2c}
+#control{padding:14px;margin-bottom:0}
+#control .bar>*{font-size:16px}
+#bench{width:100%;margin-top:6px;font-size:14px;min-height:36px}
+#cue{margin:8px 0 12px;font-size:15px}
+footer button{flex:1}
+#control .primary{flex:1.4}
+#logMove{width:100%;min-height:36px;font-size:13px;padding:5px}
+#record details{margin:0;border:0;padding:0}
+#record summary{display:none}
+dialog{margin:auto;width:min(320px,75vw);color:#173849}
+dialog::backdrop{background:#13354280}
+dialog footer button:last-child{background:#007972;color:white}
+#report .item{margin:0;padding:12px 0;border:0;border-radius:0;border-top:1px solid #e4ecec}
+#report .item span{font-size:14px}
+#report h2{margin:0 0 6px}
+#report .primary{margin-top:16px}
+#report .item button{min-height:36px;padding:6px 9px}
+#report p{margin:4px 0 12px}
+@media(max-height:670px){#session{padding-bottom:6px}#control{padding:8px}#cue{margin:4px 0}#stage h1{font-size:20px}#reminder{font-size:12px}}
+[hidden]{display:none!important}
+video{width:100%;object-fit:contain;background:#0b0c10;border-radius:12px}
+</style><script src="trainer.js"></script><main id="home" class="shell">
+<header class="bar"><b>午间力量训练</b><button id="historyBtn">训练记录</button></header>
+<div id="settings">
+<div id="profiles" role="group" aria-label="性别"><button value="male">男</button><button value="female">女</button></div>
+<div id="equipment" role="group" aria-label="训练方式"><button>哑铃为主</button><button>纯哑铃</button></div>
+</div>
+<output id="profileNote"></output>
+<article class="today">
+ <header class="bar"><span id="dateLabel"></span><select id="weekday" aria-label="选择训练日"></select></header>
+ <h1 id="theme"></h1><span id="volume"></span>
+ <ol id="menu"></ol>
+ <button class="primary" id="start"></button>
+ <small id="warm"></small>
+ <button id="bench" hidden></button>
+</article>
+
+<nav class="quick"><button id="libraryBtn">完整计划与动作要领</button><a id="modelHome" href="model.html">动作库</a></nav>
+</main>
+<main class="shell" id="session" hidden>
+<header class="bar"><button id="quit">返回</button><strong id="current"></strong><button id="toggle">暂停</button></header>
+<article id="stage">
+ <h1 id="exercise"></h1>
+ <small id="targets"></small>
+ <video id="demo" muted loop playsinline></video>
+ <section id="instructions" hidden><b>动作要领</b><p id="steps"></p><b>常见错误</b><p id="mistake"></p><b>辅助肌群</b><p id="assist"></p></section>
+</article>
+<article id="control">
+ <header class="bar"><b id="set"></b></header>
+ <button id="logMove"></button>
+ <p id="cue"></p>
+ <footer><button id="prev">上一个</button><button id="extra" hidden>去选练</button><button class="primary" id="advance">下一个</button></footer>
+ <small id="reminder">OwnGym · 红色示意目标肌群</small>
+</article>
+</main>
+<main class="shell" id="report" hidden>
+<header class="bar"><b>训练记录</b><button class="back">返回首页</button></header>
+<article id="logList"></article>
+<small id="saveNote"></small>
+<button class="primary back">回到首页</button>
+</main>
+<dialog id="record"><header class="bar"><b id="recordTitle"></b><button id="closeRecord">关闭</button></header></dialog>
+<dialog id="edit"><h2>修改本组次数</h2><label>实际完成次数<input type="number" min="0" max="999" step="1" id="actual"></label><p>未完成填 0，双侧动作按较少一侧记录。</p><footer><button id="cancelEdit">取消</button><button id="applyEdit">保存</button></footer></dialog>
+<main id="library" hidden><button class="back">‹ 返回首页</button><p id="guide" aria-live="polite"></p>
+<details>
+<summary>训练指南 · 热身、加重与恢复</summary>
+<p><b>40 分钟安排</b>　约 8 分钟热身，14 分钟主项，9 分钟第二项，最后 9 分钟做第三项。完成前三项即可结束。时间和体力充足时再做第四项，用轻一些的重量做 2 组。握力或下背已疲劳时跳过选练。</p>
+<p><b>主项准备</b>　先活动全身，再用当天主项逐级加重热身，例如轻重量 8 次、中等重量 4 次、接近工作重量 1–2 次。热身不计入工作组。</p>
+<p><b>选重量</b>　首项用能稳定完成 4–6 次、还可规范做约 2 次的重量。第二项做 3 组 × 6–8 次，第三项做 3 组，按页面标注完成。每个动作的工作组尽量同重。周一优先练全身力量。周三若下背或腿后侧仍疲劳，降低负重或休息。哑铃按单只重量填写，单侧动作按较弱侧记录，两侧完成后再休息。</p>
+<p><b>加重规则</b>　同一训练日、同一动作先尝试总共多做 1 次。各组都达到上限且动作稳定，末组还能规范完成至少 2 次，下次加最小一档，从次数下限开始。自重动作不额外负重填 0，杠铃重量包含杠身。农夫行走双手同时持铃，每次落脚算一步。充分休息后仍达不到下限就减重。固定哑铃太轻时，达到上限后需要更重的可用负荷才能继续加重。</p>
+<p><b>恢复</b>　周末休息。若连续几次表现下降或疲劳未消，下周可减少组数或多休一天。时间不足先少做一组，不必压缩休息。动作引起疼痛时立即停止，疼痛持续请就医。</p>
+<p>男女使用相同训练表，负重按动作质量和余力决定。适用于一般健康成年人。参考 <a href="https://pubmed.ncbi.nlm.nih.gov/41843416/">ACSM 力量训练综述</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/28933024/">组间休息综述</a> 和 <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842">Mayo Clinic 训练建议</a>。</p>
+</details>
+<script>
+// 动作编号与历史记录共用，按周一至周五排列。
+const requiredMoves=3
+const perDay=requiredMoves+1
+const mixedRoutine=[
+ 62,18,26,63,
+ 52,48,64,63,
+ 59,30,60,64,
+ 18,21,1,63,
+ 26,48,64,60
+]
+const dumbbellRoutine=[
+ 30,18,48,64,
+ 52,60,64,1,
+ 59,30,60,64,
+ 18,1,48,52,
+ 48,59,64,60
+]
+const mixedWithoutBench=[
+ 62,21,26,63,
+ 52,48,64,63,
+ 59,30,64,63,
+ 21,52,63,64,
+ 26,48,64,63
+]
+const dumbbellWithoutBench=[
+ 30,52,48,64,
+ 52,59,64,48,
+ 59,30,64,52,
+ 52,48,64,59,
+ 48,59,30,64
+]
+const coaching=new Map([
+ [1, ["胸大肌锁骨部", "三角肌前束、肱三头肌", "双脚踩稳，前臂接近竖直，沿上胸两侧平稳推起再还原。", "别抬臀或把肩膀顶向耳朵。"]],
+ [18, ["胸大肌", "肱三头肌、三角肌前束", "手腕对准前臂，稳住肩胛，推起时呼气，回落时吸气。", "别耸肩或让手腕向后折。"]],
+ [21, ["肱三头肌、胸大肌", "三角肌前束", "双手撑稳双杠，略微前倾，屈肘下降到肩部舒适的位置，再伸肘撑起。", "别耸肩或强求下沉深度。"]],
+ [26, ["背阔肌、大圆肌", "肱二头肌、斜方肌下束", "握稳后收紧腹部，肘向肋骨两侧靠拢，慢慢伸臂还原。", "别摆腿借力或伸下巴凑高度。"]],
+ [30, ["腘绳肌、臀大肌", "竖脊肌、大收肌", "膝微屈，脊柱保持自然曲线，大腿后侧有拉伸感时伸髋站起。", "别为碰地而弓背，站直后不要向后顶腰。"]],
+ [48, ["背阔肌、菱形肌", "斜方肌中束、肱二头肌", "让手肘向身后移动，肩胛自然靠拢，向前还原时保持躯干稳定。", "别耸肩或用腰背甩起重量。"]],
+ [52, ["三角肌前束、中束", "肱三头肌、前锯肌", "肘略在身体前方，前臂接近竖直，向上推起再缓慢回落。", "别挺肚子或过度后仰。"]],
+ [59, ["股四头肌、臀大肌", "大收肌、躯干稳定肌群", "保持双铃靠近身体，膝盖与脚尖同向，下蹲到能稳定控制的深度再起身。", "别为了让哑铃碰地而弓背。"]],
+ [60, ["臀大肌、股四头肌", "臀中肌、大收肌", "先徒手找到稳定步距，再双手持铃。前腿承担主要负荷，先练较弱侧。", "别靠后脚蹬凳借力，失去平衡就降低负重。"]],
+ [62, ["臀大肌、股四头肌、腘绳肌", "竖脊肌、背阔肌", "杠铃在脚掌中部上方，屈髋屈膝握杠。保持背部稳定，膝髋一起伸展，回程先屈髋，杠过膝后再屈膝。", "别猛拽起杠、后仰顶腰或借反弹起下一次。"]],
+ [63, ["腹直肌、髋屈肌", "腹斜肌、前臂", "悬垂时稳定肩胛，抬腿时轻收骨盆，放下时保持躯干稳定。", "别借惯性甩腿。难以控制时先屈膝举腿。"]],
+ [64, ["前臂、斜方肌", "核心肌群、臀中肌", "双手各持一只等重哑铃，收紧腹部，沿平坦通道行走，每次落脚算一步。", "别左右摇晃，握力快撑不住时先停稳再放下。"]]
+])
+const profiles=document.querySelectorAll('#profiles button')
+let profile='male'
+const scoped=name=>name+'-'+profile
+function readSetting(name){
+ try{return localStorage.getItem(name)}catch{return null}
+}
+function saveSetting(name,value){
+ try{localStorage.setItem(name,value)}catch{
+   document.getElementById('profileNote').textContent='当前浏览器无法保存档案，设置只在本页有效。'
+ }
+}
+const equipment=document.querySelectorAll('#equipment button')
+const equipmentKey='lunch-equipment-v1'
+let dumbbells=false
+let noBench=false
+function selectedRoutine(){
+ if(noBench)return dumbbells?dumbbellWithoutBench:mixedWithoutBench
+ return dumbbells?dumbbellRoutine:mixedRoutine
+}
+function prescription(slot){
+ const id=selectedRoutine()[slot]
+ const position=slot%perDay
+ const optional=position===requiredMoves
+ const count=[4,3,3,2][position]
+ let [low,high,rest]=[[4,6,'3 分钟'],[6,8,'2 分钟'],[8,10,'2 分钟'],[8,12,'90 秒']][position]
+ if(id===64){low=16;high=24;rest='90 秒'}
+ if(id===60){low=6;high=8;rest='2 分钟'}
+ if(optional&&tiers[id]==='S'){low=6;high=8;rest='2 分钟'}
+ const range=(id===60?'每侧 ':'')+low+'–'+high
+ return {id,count,low,high,rest,optional,plan:count+' 组 × '+range+(id===64?' 步':' 次')}
+}
+
+function today(){
+ const date=new Date()
+ return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')
+}
+function setupLog(card,id,day,count,low){
+ const log=card.querySelector('details')
+ const form=log.querySelector('form')
+ const {weight,reps}=form.elements
+ const status=log.querySelector('output')
+ const storageKey=scoped('lunch-log-v1-'+id)
+ const label=id===62?'含杠总重量':[21,26,63].includes(id)?'额外负重':'单只重量'
+ log.querySelector('span').textContent=label+' (kg)'
+ log.querySelector('label:nth-child(2)').firstChild.textContent=id===64?'各组总步数':'各组次数'
+ reps.placeholder=Array(count).fill(String(low)).join(' / ')
+ const read=()=>JSON.parse(localStorage.getItem(storageKey)||'[]')
+ const describe=r=>r.weight+' kg · '+r.reps.join(' / ')+(id===64?' 步':' 次')
+ function refresh(){
+   try{
+     const rows=read().filter(r=>r.day===day)
+     const current=rows.find(r=>r.date===today() && r.day===day)
+     weight.value=current?.weight??''
+     reps.value=current?.reps.join(' / ')??''
+     log.querySelector('summary').textContent=current?'今日已记 · '+describe(current):(id===64?'记录重量与步数':'记录重量与次数')
+     log.querySelector('small').textContent=rows.length?'同一训练日　'+rows.slice(0,3).map(r=>r.date+' 周'+'一二三四五'[r.day]+' · '+describe(r)).join(' ｜ '):'仅保存在此浏览器。自重填 0，单侧动作记较少一侧的次数。'
+     status.textContent=''
+   }catch{status.textContent='无法读取本地记录，请检查浏览器存储设置。'}
+ }
+ log.querySelector('summary').onclick=()=>{if(!log.open)refresh()}
+ form.onsubmit=e=>{
+   e.preventDefault()
+   const values=reps.value.trim().split(/[，,、/／\s]+/)
+   if(values.length>count || values.some(v=>!/^\d{1,3}$/.test(v)||Number(v)<1)){
+     status.textContent='请填 1 至 '+count+' 组实际'+(id===64?'步数':'次数')+'，用空格或斜线分隔。'
+     return
+   }
+   try{
+     const date=today()
+     const rows=read().filter(r=>r.date!==date || r.day!==day)
+     rows.unshift({date,day,weight:Number(weight.value),reps:values.map(Number)})
+     localStorage.setItem(storageKey,JSON.stringify(rows))
+     refresh()
+     status.textContent='已保存。再次保存会更新今天这项记录。'
+   }catch{status.textContent='未保存，请检查本地存储权限和剩余空间。'}
+ }
+ refresh()
+}
+function renderPlan(){
+ const modelUrl='model.html?sex='+(profile==='female'?'female':'male')
+ document.getElementById('modelHome').href=modelUrl
+ equipment.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(dumbbells))))
+ const routine=selectedRoutine()
+ const titles=['全身力量','肩与核心','腿与臀',noBench?'上肢推力':'胸与推力','背与拉力']
+ document.querySelectorAll('#library section h2').forEach((h,i)=>h.textContent='周'+'一二三四五'[i]+'　'+titles[i])
+ const kit=(dumbbells?'哑铃训练。':'另需单杠、双杠和杠铃。')+(noBench?'已换成无凳动作。':'备好可调训练凳。')+'农夫行走用两只哑铃，原片为壶铃。'
+ document.getElementById('guide').textContent='S 级为核心动作，A 级为补充动作。每组留约 2 次余力。'+kit
+ document.querySelectorAll('figure').forEach((card,i)=>{
+   const id=routine[i], [title,cue]=moves[id]
+   const hasClip=setClip(card.querySelector('video'),id,profile)
+   card.querySelector('.modelLink').hidden=!hasClip
+   card.querySelector('details').open=false
+   const {plan,rest,count,low,optional}=prescription(i)
+   const [main,assist,steps,mistake]=coaching.get(id)
+   const info=card.querySelector('.info')
+   info.querySelector('a').href=modelUrl+'&move='+id+'&name='+encodeURIComponent(title)
+   info.querySelector('.main').textContent=main
+   info.querySelector('.assist').textContent=assist
+   info.querySelector('h3').textContent=tiers[id]+' 级 · '+title+' · 动作要领'
+   info.querySelector('.steps').textContent=cue+'。'+steps
+   info.querySelector('.mistake').textContent='注意　'+mistake
+   card.querySelector('figcaption').textContent=(optional?'选练 · ':'')+plan+' · 休息 '+rest
+   setupLog(card,id,Math.floor(i/perDay),count,low)
+ })
+ renderHome()
+}
+function loadProfile(value){
+ profile=value==='female'?'female':'male'
+ noBench=readSetting(scoped('lunch-no-bench'))==='1'
+ profiles.forEach(b=>b.setAttribute('aria-pressed',String(b.value===profile)))
+ dumbbells=(readSetting(scoped(equipmentKey))??readSetting(equipmentKey))==='dumbbells'
+ document.querySelectorAll('figure details').forEach(log=>log.open=false)
+ renderPlan()
+}
+profiles.forEach(b=>b.onclick=()=>{
+ if(profile===b.value)return
+ saveSetting('lunch-profile-v1',b.value)
+ loadProfile(b.value)
+})
+equipment.forEach((b,i)=>b.onclick=()=>{
+ dumbbells=i===1
+ renderPlan()
+ saveSetting(scoped(equipmentKey),dumbbells?'dumbbells':'mixed')
+})
+addEventListener('DOMContentLoaded',()=>{
+ const template=document.querySelector('template')
+ document.querySelectorAll('section div').forEach(grid=>{
+   for(let i=0;i<perDay;i++)grid.append(template.content.cloneNode(true))
+ })
+ loadProfile(readSetting('lunch-profile-v1'))
+})
+</script>
+<nav><a href="#d0">周一</a><a href="#d1">周二</a><a href="#d2">周三</a><a href="#d3">周四</a><a href="#d4">周五</a></nav>
+<template>
+ <figure>
+  <video preload="none" muted loop playsinline></video>
+  <figcaption></figcaption>
+  <article class="info">
+   <a class="modelLink" href="model.html">查看动画</a>
+   <p><b>主练</b><span class="main"></span></p>
+   <p><b>辅助</b><span class="assist"></span></p>
+   <h3></h3>
+   <p class="steps"></p>
+   <p class="mistake"></p>
+  </article>
+  <details>
+   <summary>记录重量与次数</summary>
+   <form>
+    <label><span>重量 (kg)</span><input name="weight" type="number" min="0" step="any" inputmode="decimal" required></label>
+    <label>各组次数<input name="reps" required maxlength="30"></label>
+    <button>保存今日记录</button>
+   </form>
+   <output aria-live="polite"></output>
+   <small></small>
+  </details>
+ </figure>
+</template>
+<section id="d0"><h2>周一　全身力量</h2><div></div></section>
+<section id="d1"><h2>周二　肩与核心</h2><div></div></section>
+<section id="d2"><h2>周三　腿与臀</h2><div></div></section>
+<section id="d3"><h2>周四　胸与推力</h2><div></div></section>
+<section id="d4"><h2>周五　背与拉力</h2><div></div></section>
+<p style="font-size:12px">动画来自 <a style="background:none;color:#006763" href="https://assets.owngym.app/">OwnGym exercise library</a>（CC BY 4.0，AI 生成、人工检查，转为 MP4）。红色仅示意目标肌群，不代表实测发力。<a style="background:none;color:#006763" href="ATTRIBUTION.md">来源与许可</a></p></main><script src="coach.js"></script></html>
